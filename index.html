@@ -286,6 +286,32 @@
 #Projects .project-title {
   text-align: center;
 } 
+/* Projects page: picture on the left, hidden once a project is opened */
+#Projects .projects-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5em;
+}
+#Projects .projects-aside {
+  flex: 0 0 38%;
+}
+#Projects .projects-aside img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.5em;
+}
+#Projects .projects-layout .projects-list {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#Projects .projects-layout.project-open .projects-aside {
+  display: none;
+}
+@media screen and (max-width: 600px) {
+  #Projects .projects-layout { flex-direction: column; }
+  #Projects .projects-aside { flex: none; width: 70%; margin: 0 auto; }
+}
 /* Sub-projects inside each project tab */
 #Projects .subproject {
   margin: 0 0 1.5em 0;
@@ -360,6 +386,10 @@
                 <!-- Projects -->
                 <article id="Projects">
                     <h2 class="major">Projects</h2>
+                    <div class="projects-layout">
+                    <div class="projects-aside">
+                        <img src="images/Jiraiya.jpeg" alt="" />
+                    </div>
                     <div class="projects-list">
 
                         <div class="project">
@@ -536,7 +566,7 @@
                         </div>
 
                         </div>
-                    
+                    </div>
                     
                 </article>
 
@@ -1034,6 +1064,7 @@ renderAlbums();
             function toggleProject(idx) {
                 const contents = document.querySelectorAll('.project-content');
                 const buttons = document.querySelectorAll('.project-title');
+                const layout = document.querySelector('#Projects .projects-layout');
                 contents.forEach((content, i) => {
                     if (i === idx) {
                         const isActive = content.classList.contains('active');
@@ -1046,6 +1077,9 @@ renderAlbums();
                         buttons[i].setAttribute('aria-expanded', 'false');
                     }
                 });
+                // Hide the picture while a project is open, show it again when all are closed
+                const anyOpen = document.querySelector('#Projects .project-content.active') !== null;
+                if (layout) { layout.classList.toggle('project-open', anyOpen); }
             }
             function toggleSubproject(header) {
                 const sub = header.parentElement;
